@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>42.03.01 Реклама и связи с общественностью — МПГУ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #f4f7fb;
@@ -17,13 +17,14 @@
       --blue: #2563eb;
       --blue-hover: #1d4ed8;
       --blue-light: #60a5fa;
-      --text-main: #18263a;
-      --text-muted: #5a6b82;
+      --text-main: #182230;
+      --text-muted: #526071;
       --border: #d9e3f0;
       --shadow-sm: 0 6px 20px rgba(14, 40, 73, 0.05);
-      --shadow-md: 0 14px 34px rgba(14, 40, 73, 0.09);
-      --radius-lg: 22px;
+      --shadow-md: 0 14px 34px rgba(14, 40, 73, 0.08);
+      --radius-lg: 20px;
       --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
     * {
@@ -44,58 +45,72 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
-
     .container {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Шапка */
-    header {
+    /* Навигация */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.9);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
+    .topbar-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 16px;
+      gap: 20px;
+      min-height: 72px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      font-weight: 800;
-      font-size: 18px;
+      font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.02em;
     }
 
     .brand-badge {
-      background: var(--navy);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--bg-soft-blue);
+      color: var(--blue);
       font-size: 13px;
       font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text {
+      font-size: 15px;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
     }
 
     .nav-links {
@@ -111,414 +126,316 @@
       color: var(--blue);
     }
 
-    .nav-cta {
-      background: var(--bg-soft-blue);
-      color: var(--navy);
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      transition: 0.2s;
-    }
-
-    .nav-cta:hover {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .burger {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--navy);
-      cursor: pointer;
-    }
-
-    /* Главный экран */
-    .hero {
-      padding: 56px 0 64px;
-      background: linear-gradient(180deg, #ffffff 0%, #eaf1fa 100%);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 13px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .pill span {
-      color: var(--blue);
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: clamp(32px, 4.4vw, 50px);
-      line-height: 1.12;
-      font-weight: 800;
-      color: var(--navy);
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-
-    .hero-desc {
-      font-size: 18px;
-      color: var(--text-muted);
-      margin-bottom: 30px;
-      max-width: 540px;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .btn-primary {
+    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--navy);
-      color: #fff;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
       font-weight: 600;
-      font-size: 15px;
-      padding: 14px 26px;
-      border-radius: 12px;
-      transition: 0.2s;
-      border: none;
+      transition: all 0.2s ease;
       cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: var(--blue);
+      background: var(--blue-hover);
       transform: translateY(-1px);
     }
 
     .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       background: var(--bg-white);
       color: var(--navy);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 15px;
-      padding: 14px 24px;
-      border-radius: 12px;
-      transition: 0.2s;
+      border-color: var(--border);
     }
 
     .btn-secondary:hover {
-      border-color: var(--navy);
+      border-color: var(--blue-light);
       background: var(--bg-soft-blue);
     }
 
-    .hero-card {
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft-blue);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.15;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric-card {
       background: var(--bg-white);
-      padding: 14px;
-      border-radius: var(--radius-lg);
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hero-media {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
       box-shadow: var(--shadow-md);
     }
 
-    .hero-card img {
-      border-radius: 16px;
+    .hero-media img {
       width: 100%;
+      height: 400px;
       object-fit: cover;
+      border-radius: var(--radius-md);
     }
 
-    /* Общие стили секций */
+    .media-caption {
+      padding: 12px 6px 4px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Секции */
     section {
-      padding: 76px 0;
+      padding: 64px 0;
     }
 
-    .section-alt {
+    .section-white {
       background: var(--bg-white);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-slate {
-      background: var(--bg-slate);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
     .section-head {
-      max-width: 720px;
-      margin-bottom: 42px;
+      max-width: 680px;
+      margin-bottom: 36px;
     }
 
-    .eyebrow {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--blue);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: clamp(26px, 3.3vw, 38px);
-      line-height: 1.18;
-      font-weight: 800;
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      line-height: 1.2;
       color: var(--navy);
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .section-sub {
-      font-size: 17px;
+      font-size: 16px;
       color: var(--text-muted);
     }
 
-    /* О направлении */
+    /* О программе */
     .about-grid {
       display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
+      grid-template-columns: 0.9fr 1.1fr;
       gap: 36px;
       align-items: center;
     }
 
-    .about-photo {
-      background: var(--bg-soft-blue);
-      padding: 14px;
-      border-radius: var(--radius-lg);
+    .about-media {
+      background: var(--bg-main);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
+      border-radius: var(--radius-lg);
+      padding: 14px;
     }
 
-    .about-photo img {
-      border-radius: 16px;
+    .about-media img {
       width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
     }
 
-    .about-photo figcaption {
-      font-size: 13px;
-      color: var(--text-muted);
-      padding: 12px 6px 2px;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    .skills-grid {
+    .about-list {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      gap: 16px;
+      margin-top: 20px;
     }
 
-    .skill-card {
+    .about-item {
       background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 22px;
-      transition: 0.2s;
+      padding: 18px 20px;
     }
 
-    .skill-card:hover {
+    .about-item h3 {
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .about-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Чему учат */
+    .curriculum-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .module-card {
       background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
       box-shadow: var(--shadow-sm);
-      border-color: #b8cde8;
     }
 
-    .skill-num {
+    .module-num {
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
       color: var(--blue);
       background: var(--bg-soft-blue);
       padding: 4px 10px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
-    .skill-card h3 {
-      font-size: 18px;
-      font-weight: 700;
+    .module-card h3 {
+      font-size: 16px;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
-    .skill-card p {
-      font-size: 14.5px;
+    .module-card p {
+      font-size: 14px;
       color: var(--text-muted);
     }
 
-    /* Как проходит обучение */
-    .study-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 36px;
-      align-items: center;
-    }
-
-    .study-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .step-box {
+    .study-side {
       background: var(--bg-white);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
+      border-radius: var(--radius-lg);
+      padding: 16px;
       box-shadow: var(--shadow-sm);
     }
 
-    .step-badge {
-      min-width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--bg-soft-blue);
+    .study-side img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .study-side h3 {
+      font-size: 18px;
       color: var(--navy);
-      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .study-side p {
       font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-box h3 {
-      font-size: 17px;
-      color: var(--navy);
-      margin-bottom: 4px;
-    }
-
-    .step-box p {
-      font-size: 14.5px;
       color: var(--text-muted);
     }
 
-    .study-visual {
-      background: var(--bg-white);
-      padding: 14px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-md);
-    }
-
-    .study-visual img {
-      border-radius: 16px;
-      width: 100%;
-    }
-
-    /* Творческие мастерские */
+    /* Практика и мастерские */
     .workshops-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 20px;
     }
 
     .workshop-card {
       background: var(--bg-main);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: 0.25s;
-    }
-
-    .workshop-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-md);
-      background: var(--bg-white);
     }
 
     .workshop-card img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 220px;
       object-fit: cover;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-soft-blue);
+      background: var(--bg-white);
     }
 
     .workshop-body {
       padding: 20px;
       flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .workshop-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--blue);
-      margin-bottom: 6px;
     }
 
     .workshop-body h3 {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .workshop-body p {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    /* Студенческая жизнь (без фото людей — стильные текстовые карточки) */
-    .life-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .life-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .life-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--bg-soft-blue);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 16px;
-      margin-bottom: 14px;
-    }
-
-    .life-card h3 {
       font-size: 17px;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
-    .life-card p {
+    .workshop-body p {
       font-size: 14px;
       color: var(--text-muted);
     }
@@ -532,70 +449,74 @@
     }
 
     .career-card {
-      background: var(--bg-main);
+      background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 22px;
+      box-shadow: var(--shadow-sm);
     }
 
     .career-card h3 {
-      font-size: 18px;
+      font-size: 17px;
       color: var(--navy);
       margin-bottom: 8px;
     }
 
     .career-card p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
     .career-banner {
-      background: linear-gradient(135deg, #0e2849 0%, #1d467a 100%);
-      color: #fff;
+      background: var(--bg-soft-blue);
+      border: 1px solid #c7dcf8;
       border-radius: var(--radius-md);
-      padding: 24px 28px;
-      font-size: 15.5px;
+      padding: 20px 24px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 500;
     }
 
     /* Поступление */
     .admission-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
       align-items: start;
     }
 
     .checklist {
-      background: var(--bg-white);
+      background: var(--bg-main);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
+      padding: 24px;
     }
 
-    .checklist-item {
+    .checklist h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .step-item {
       display: flex;
       gap: 14px;
-      align-items: flex-start;
-      padding: 14px 0;
+      padding: 12px 0;
       border-bottom: 1px solid var(--border);
     }
 
-    .checklist-item:last-child {
+    .step-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .checklist-item:first-child {
-      padding-top: 0;
-    }
-
-    .check-num {
-      min-width: 30px;
-      height: 30px;
+    .step-dot {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      background: var(--navy);
-      color: #fff;
+      background: var(--blue);
+      color: #ffffff;
       font-size: 13px;
       font-weight: 700;
       display: flex;
@@ -604,159 +525,52 @@
       margin-top: 2px;
     }
 
-    .checklist-item p {
-      font-size: 15.5px;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .checklist-item span {
+    .step-item strong {
       display: block;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      font-weight: 400;
-      margin-top: 3px;
+      font-size: 15px;
+      color: var(--navy);
+      margin-bottom: 2px;
     }
 
-    .info-panel {
+    .step-item span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .links-box {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .specs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .spec-item {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .spec-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .spec-val {
-      font-size: 17px;
-      font-weight: 800;
+    .links-box h3 {
+      font-size: 18px;
       color: var(--navy);
+      margin-bottom: 10px;
     }
 
-    .info-note {
-      font-size: 13.5px;
+    .links-box p {
+      font-size: 14px;
       color: var(--text-muted);
       margin-bottom: 20px;
     }
 
     .links-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    /* Контакты и форма */
-    .contact-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .contact-card {
-      background: var(--bg-soft-blue);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-    }
-
-    .contact-card h3 {
-      font-size: 20px;
-      color: var(--navy);
-      margin-bottom: 12px;
-    }
-
-    .contact-list {
-      list-style: none;
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
       gap: 12px;
-      font-size: 15px;
     }
 
-    .contact-list a {
-      color: var(--blue);
-      font-weight: 600;
-      text-decoration: underline;
-    }
-
-    form.feedback-form {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .field input,
-    .field textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-white);
-      font-family: inherit;
-      font-size: 15px;
-      color: var(--text-main);
-      outline: none;
-      transition: 0.2s;
-    }
-
-    .field input:focus,
-    .field textarea:focus {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .form-status {
-      display: none;
-      font-size: 14px;
-      font-weight: 600;
-      color: #0f5132;
-      background: #d1e7dd;
-      padding: 12px 14px;
-      border-radius: 10px;
-    }
-
-    /* Подвал */
+    /* Footer */
     footer {
       background: var(--navy);
-      color: #cbd5e1;
-      padding: 34px 0;
+      color: #dce6f2;
+      padding: 36px 0;
       font-size: 14px;
     }
 
-    .footer-wrap {
+    .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -764,511 +578,340 @@
       gap: 16px;
     }
 
-    .footer-wrap a {
+    .footer-title {
+      font-weight: 700;
       color: #ffffff;
-      font-weight: 600;
-      text-decoration: underline;
+      margin-bottom: 4px;
     }
 
-    /* Адаптив под планшеты и телефоны */
-    @media (max-width: 980px) {
+    .footer-note {
+      font-size: 13px;
+      color: #9fb3c8;
+    }
+
+    @media (max-width: 900px) {
       .hero-grid,
       .about-grid,
-      .study-layout,
+      .curriculum-layout,
       .admission-grid,
-      .contact-grid {
+      .career-grid {
         grid-template-columns: 1fr;
       }
 
-      .workshops-grid,
-      .life-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .nav-links {
+        display: none;
       }
 
-      .career-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .hero-media img,
+      .about-media img {
+        height: 280px;
       }
     }
 
-    @media (max-width: 720px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
-        background: var(--bg-white);
-        flex-direction: column;
-        padding: 20px 24px;
-        border-bottom: 1px solid var(--border);
-        align-items: flex-start;
+    @media (max-width: 640px) {
+      .hero {
+        padding: 36px 0 44px;
       }
 
-      .nav-links.open {
-        display: flex;
+      section {
+        padding: 48px 0;
       }
 
-      .burger {
-        display: inline-block;
-      }
-
-      .skills-grid,
-      .workshops-grid,
-      .life-grid,
-      .career-grid {
+      .hero-metrics,
+      .modules-grid,
+      .workshops-grid {
         grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Навигация -->
-  <header>
-    <div class="container nav-wrap">
+  <header class="topbar">
+    <div class="container topbar-inner">
       <a href="#top" class="brand">
-        <span class="brand-badge">МПГУ</span>
-        <span>РиСО • 42.03.01</span>
+        <span class="brand-badge">42.03.01</span>
+        <span class="brand-text">
+          Реклама и связи с общественностью
+          <span class="brand-sub">МПГУ</span>
+        </span>
       </a>
-
-      <nav class="nav-links" id="navMenu">
+      <nav class="nav-links">
         <a href="#about">О программе</a>
-        <a href="#study">Как учимся</a>
-        <a href="#workshops">Мастерские</a>
-        <a href="#life">Студенческая среда</a>
+        <a href="#curriculum">Обучение</a>
+        <a href="#workshops">Практика</a>
         <a href="#career">Карьера</a>
         <a href="#admission">Поступление</a>
-        <a href="#contacts">Контакты</a>
       </nav>
-
-      <a href="https://mpgu.su/obrazovanie/vyishee-obrazovanie/bakalavriat/reklama-i-svyazi-s-obshhestvennostyu-42-03-01/" target="_blank" rel="noopener" class="nav-cta">Сайт МПГУ ↗</a>
-      <button class="burger" id="burgerBtn" type="button">Меню</button>
+      <a href="#admission" class="btn btn-primary">Поступить</a>
     </div>
   </header>
 
-  <!-- Первый экран -->
-  <section class="hero" id="top">
-    <div class="container hero-grid">
-      <div>
-        <div class="pill">Бакалавриат • Код направления <span>42.03.01</span></div>
-        <h1>Реклама и связи с общественностью</h1>
-        <p class="hero-desc">
-          Проектируем смыслы, запускаем медиакампании и выстраиваем живой диалог между брендами, проектами и аудиторией.
-        </p>
-        <div class="btn-row">
-          <a href="#about" class="btn-primary">Изучить направление</a>
-          <a href="#admission" class="btn-secondary">Как поступить</a>
-        </div>
-      </div>
-
-      <div class="hero-card">
-        <img src="hero.jpg" alt="Реклама и связи с общественностью — МПГУ" />
-      </div>
-    </div>
-  </section>
-
-  <!-- О направлении -->
-  <section class="section-alt" id="about">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">О программе</div>
-        <h2>От первой идеи до готового медиапроекта</h2>
-        <p class="section-sub">
-          На программе студенты осваивают аналитику аудитории, визуальные коммуникации, маркетинг, PR-сопровождение и организацию событий.
-        </p>
-      </div>
-
-      <div class="about-grid">
-        <figure class="about-photo">
-          <img src="about.jpg" alt="Студенты направления 42.03.01 работают над проектом" />
-          <figcaption>Командная работа над коммуникационными кейсами</figcaption>
-        </figure>
-
-        <div class="skills-grid">
-          <div class="skill-card">
-            <span class="skill-num">01 • Аналитика</span>
-            <h3>Работа с данными и смыслами</h3>
-            <p>Учимся проверять факты, исследовать запросы людей и упаковывать сложную информацию в ясные сообщения.</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num">02 • Диалог</span>
-            <h3>Коммуникация с партнёрами</h3>
-            <p>Тренируем навыки переговоров, презентации идей и выстраивания долгосрочных отношений с заказчиками.</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num">03 • Креатив</span>
-            <h3>Запуск и продвижение проектов</h3>
-            <p>Разрабатываем концепции кампаний, подбираем форматы и делаем так, чтобы о проекте заговорили.</p>
-          </div>
-
-          <div class="skill-card">
-            <span class="skill-num">04 • Репутация</span>
-            <h3>Управление имиджем бренда</h3>
-            <p>Формируем узнаваемый стиль организаций и помогаем выстраивать доверие целевой аудитории.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Как проходит обучение -->
-  <section id="study">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Учебный процесс</div>
-        <h2>Теория, практика и собственное портфолио</h2>
-        <p class="section-sub">
-          Обучение построено так, чтобы каждый семестр пополнял копилку реальных кейсов, а не только конспектов.
-        </p>
-      </div>
-
-      <div class="study-layout">
-        <div class="study-steps">
-          <div class="step-box">
-            <div class="step-badge">01</div>
-            <div>
-              <h3>Лекции с разбором живых кейсов</h3>
-              <p>Разбираем современные инструменты медиа, PR и рекламы на примерах реальных кампаний рынка.</p>
-            </div>
-          </div>
-
-          <div class="step-box">
-            <div class="step-badge">02</div>
-            <div>
-              <h3>Практические семинары и воркшопы</h3>
-              <p>Решаем коммуникационные задачи, проводим брейнштормы и защищаем решения перед группой и экспертами.</p>
-            </div>
-          </div>
-
-          <div class="step-box">
-            <div class="step-badge">03</div>
-            <div>
-              <h3>Командные кампании и события</h3>
-              <p>Вместе разрабатываем контент-стратегии, медиапланы и проводим университетские мероприятия.</p>
-            </div>
-          </div>
-
-          <div class="step-box">
-            <div class="step-badge">04</div>
-            <div>
-              <h3>Индивидуальные проекты</h3>
-              <p>Позволяют раскрыть собственный авторский стиль и собрать сильное портфолио ещё до выпуска.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="study-visual">
-          <img src="study.jpg" alt="Форматы обучения на направлении Реклама и связи с общественностью" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Творческие мастерские -->
-  <section class="section-alt" id="workshops">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Практика в студиях</div>
-        <h2>Творческие мастерские</h2>
-        <p class="section-sub">
-          Площадки внутри университета, где студенты пробуют разные профессиональные роли: от сценариста и продюсера до PR-стратега и дизайнера.
-        </p>
-      </div>
-
-      <div class="workshops-grid">
-        <article class="workshop-card">
-          <img src="workshop-1.jpg" alt="Медиамастерская New School" />
-          <div class="workshop-body">
-            <span class="workshop-tag">Видео и продакшн</span>
-            <h3>New School</h3>
-            <p>Съёмки роликов, работа в кадре и за камерой, монтаж и создание современного видеоконтента.</p>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <img src="workshop-2.jpg" alt="PR-мастерская PR-HUB" />
-          <div class="workshop-body">
-            <span class="workshop-tag">Связи с общественностью</span>
-            <h3>PR-HUB</h3>
-            <p>Разработка PR-кампаний, подготовка пресс-материалов, работа с медиа и информационными поводами.</p>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <img src="workshop-3.jpg" alt="Проектная мастерская ПОЛЕ" />
-          <div class="workshop-body">
-            <span class="workshop-tag">События и креатив</span>
-            <h3>«ПОЛЕ»</h3>
-            <p>Генерация нестандартных идей, продюсирование мероприятий и запуск студенческих инициатив.</p>
-          </div>
-        </article>
-
-        <article class="workshop-card">
-          <img src="workshop-4.jpg" alt="Творческая мастерская AFFEKT" />
-          <div class="workshop-body">
-            <span class="workshop-tag">Визуал и айдентика</span>
-            <h3>AFFEKT</h3>
-            <p>Работа с визуальными образами, графическими концепциями, стилем и оформлением медиапроектов.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Студенческая жизнь -->
-  <section class="section-slate" id="life">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Внеучебная среда</div>
-        <h2>Студенческая жизнь и комьюнити</h2>
-        <p class="section-sub">
-          Университет — это среда единомышленников, где можно прокачать организаторские навыки, найти команду и запустить свои первые проекты.
-        </p>
-      </div>
-
-      <div class="life-grid">
-        <div class="life-card">
-          <div class="life-icon">01</div>
-          <h3>Университетские события</h3>
-          <p>Участие в фестивалях, форумах и городских акциях в роли организаторов и медиакоманды.</p>
-        </div>
-
-        <div class="life-card">
-          <div class="life-icon">02</div>
-          <h3>Встречи с практиками</h3>
-          <p>Открытые интервью, паблик-токи и разборы кейсов с приглашёнными экспертами индустрии.</p>
-        </div>
-
-        <div class="life-card">
-          <div class="life-icon">03</div>
-          <h3>Конференции и дискуссии</h3>
-          <p>Обсуждение трендов коммуникаций, защита исследований и обмен опытом со студентами других вузов.</p>
-        </div>
-
-        <div class="life-card">
-          <div class="life-icon">04</div>
-          <h3>Мастер-классы и клубы</h3>
-          <p>Студенческие объединения, волонтёрские инициативы и командные проектные лаборатории.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Кем можно стать -->
-  <section class="section-alt" id="career">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Карьерные треки</div>
-        <h2>Кем можно работать после выпуска</h2>
-        <p class="section-sub">
-          Выпускники бакалавриата востребованы в коммуникационных агентствах, брендах, медиа, пресс-службах или продолжают обучение в магистратуре.
-        </p>
-      </div>
-
-      <div class="career-grid">
-        <div class="career-card">
-          <h3>Специалист по рекламе</h3>
-          <p>Создаёт рекламные концепции, подбирает форматы носителей и запускает кампании.</p>
-        </div>
-
-        <div class="career-card">
-          <h3>PR-менеджер</h3>
-          <p>Отвечает за репутацию, коммуникацию со СМИ, партнёрами и общественностью.</p>
-        </div>
-
-        <div class="career-card">
-          <h3>Контент-менеджер</h3>
-          <p>Формирует редакционную политику, тексты и визуальный стиль сайтов и соцсетей.</p>
-        </div>
-
-        <div class="career-card">
-          <h3>Специалист по продвижению</h3>
-          <p>Выбирает каналы трафика, анализирует эффективность и расширяет охват аудитории.</p>
-        </div>
-
-        <div class="career-card">
-          <h3>Комьюнити-менеджер</h3>
-          <p>Изучает потребности аудитории, развивает сообщества и поддерживает живой контакт.</p>
-        </div>
-
-        <div class="career-card">
-          <h3>Автор собственных проектов</h3>
-          <p>Запускает независимые медиа, блоги, креативные студии и продюсирует события.</p>
-        </div>
-      </div>
-
-      <div class="career-banner">
-        Сочетание базовой гуманитарной подготовки и постоянной практики позволяет уверенно чувствовать себя в рекламе, PR, цифровом маркетинге и креативных индустриях.
-      </div>
-    </div>
-  </section>
-
-  <!-- Как поступить -->
-  <section id="admission">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Абитуриентам</div>
-        <h2>Шаги для поступления</h2>
-        <p class="section-sub">
-          Краткий маршрут для тех, кто планирует поступать на направление 42.03.01 в МПГУ.
-        </p>
-      </div>
-
-      <div class="admission-grid">
-        <div class="checklist">
-          <div class="checklist-item">
-            <div class="check-num">1</div>
-            <p>Изучите правила приёма текущего года
-              <span>Проверьте перечень предметов ЕГЭ, минимальные баллы и сроки подачи.</span>
-            </p>
-          </div>
-
-          <div class="checklist-item">
-            <div class="check-num">2</div>
-            <p>Подготовьтесь к вступительным испытаниям
-              <span>Актуально для абитуриентов, поступающих на базе СПО или по отдельным квотам без ЕГЭ.</span>
-            </p>
-          </div>
-
-          <div class="checklist-item">
-            <div class="check-num">3</div>
-            <p>Соберите пакет документов
-              <span>Паспорт, документ об образовании, СНИЛС и подтверждения индивидуальных достижений.</span>
-            </p>
-          </div>
-
-          <div class="checklist-item">
-            <div class="check-num">4</div>
-            <p>Подайте заявление в приёмную комиссию
-              <span>Очно в университете, через личный кабинет абитуриента МПГУ или портал «Госуслуги».</span>
-            </p>
-          </div>
-
-          <div class="checklist-item">
-            <div class="check-num">5</div>
-            <p>Отслеживайте конкурсные списки
-              <span>Следите за обновлениями на официальном портале университета и вовремя подайте оригинал документа.</span>
-            </p>
-          </div>
-        </div>
-
-        <div class="info-panel">
-          <div class="specs">
-            <div class="spec-item">
-              <div class="spec-label">Код направления</div>
-              <div class="spec-val">42.03.01</div>
-            </div>
-            <div class="spec-item">
-              <div class="spec-label">Уровень</div>
-              <div class="spec-val">Бакалавриат</div>
-            </div>
-            <div class="spec-item">
-              <div class="spec-label">Срок обучения</div>
-              <div class="spec-val">4 года</div>
-            </div>
-            <div class="spec-item">
-              <div class="spec-label">Форма</div>
-              <div class="spec-val">Очная</div>
-            </div>
-          </div>
-
-          <p class="info-note">
-            Актуальные даты приёмной кампании, количество мест, стоимость и контакты комиссии всегда уточняйте на официальных ресурсах университета:
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Бакалавриат · Направление 42.03.01 · МПГУ</div>
+          <h1>Реклама и связи с общественностью</h1>
+          <p class="hero-lead">
+            Образовательная программа Московского педагогического государственного университета для тех, кто хочет проектировать коммуникации, запускать медиапроекты и выстраивать диалог брендов с аудиторией.
           </p>
+          <div class="hero-actions">
+            <a href="https://mpgu.su/obrazovanie/programmy/42-03-01-reklama-i-svyazi-s-obshhestvennostyu/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Страница программы на сайте МПГУ
+            </a>
+            <a href="#curriculum" class="btn btn-secondary">Чему учат на курсе</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-card">
+              <div class="metric-value">4 года</div>
+              <div class="metric-label">Срок освоения программы бакалавриата</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">PR + Реклама</div>
+              <div class="metric-label">Стратегии, брендинг, медиа и цифровые каналы</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-value">Практика</div>
+              <div class="metric-label">Кейсы, тексты, аналитика и проектные работы</div>
+            </div>
+          </div>
+        </div>
 
-          <div class="links-stack">
-            <a href="https://mpgu.su/obrazovanie/vyishee-obrazovanie/bakalavriat/reklama-i-svyazi-s-obshhestvennostyu-42-03-01/" target="_blank" rel="noopener" class="btn-primary">
-              Страница направления на сайте МПГУ ↗
-            </a>
-            <a href="https://mpgu.su/" target="_blank" rel="noopener" class="btn-secondary">
-              Официальный сайт МПГУ (mpgu.su) ↗
-            </a>
+        <div class="hero-media">
+          <img src="hero.PNG" alt="Визуальная концепция направления Реклама и связи с общественностью в МПГУ" />
+          <p class="media-caption">Современные коммуникации: от идеи и смысла до работы с медиа и аудиторией.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- О программе -->
+    <section id="about" class="section-white">
+      <div class="container about-grid">
+        <div class="about-media">
+          <img src="about.PNG" alt="Ключевые смыслы и задачи направления Реклама и связи с общественностью" />
+        </div>
+        <div>
+          <div class="section-head" style="margin-bottom: 16px;">
+            <div class="eyebrow">О программе</div>
+            <h2>Коммуникации на стыке слова, аналитики и визуальной культуры</h2>
+            <p class="section-sub">
+              Направление готовит специалистов, способных анализировать информационное поле, создавать убедительные сообщения и сопровождать репутацию организаций и проектов.
+            </p>
+          </div>
+          <div class="about-list">
+            <div class="about-item">
+              <h3>Фундамент и прикладные навыки</h3>
+              <p>Сочетание теории коммуникаций, медиалогии и работы с реальными задачами брендов, учреждений культуры, бизнеса и общественных инициатив.</p>
+            </div>
+            <div class="about-item">
+              <h3>Работа с разными аудиториями</h3>
+              <p>Понимание того, как устроены восприятие, доверие и вовлечение в цифровой среде, в СМИ и на офлайн-площадках.</p>
+            </div>
+            <div class="about-item">
+              <h3>Университетская среда МПГУ</h3>
+              <p>Обучение в одном из старейших вузов Москвы с сильной гуманитарной базой, проектной деятельностью и открытым академическим сообществом.</p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Контакты и обратная связь -->
-  <section class="section-alt" id="contacts">
-    <div class="container">
-      <div class="section-head">
-        <div class="eyebrow">Обратная связь</div>
-        <h2>Связаться с нами</h2>
-        <p class="section-sub">
-          Остались вопросы об учёбе, мастерских или поступлении? Напишите нам — подскажем, с чего начать и где посмотреть точную информацию.
-        </p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-card">
-          <h3>Московский педагогический государственный университет</h3>
-          <p>Направление подготовки 42.03.01 «Реклама и связи с общественностью».</p>
-
-          <ul class="contact-list">
-            <li>Главный портал: <a href="https://mpgu.su/" target="_blank" rel="noopener">mpgu.su</a></li>
-            <li>Раздел абитуриентам: <a href="https://mpgu.su/postuplenie/" target="_blank" rel="noopener">mpgu.su/postuplenie</a></li>
-            <li>Карточка программы: <a href="https://mpgu.su/obrazovanie/vyishee-obrazovanie/bakalavriat/reklama-i-svyazi-s-obshhestvennostyu-42-03-01/" target="_blank" rel="noopener">Открыть на сайте МПГУ</a></li>
-          </ul>
+    <!-- Чему учат -->
+    <section id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Содержание обучения</div>
+          <h2>Чему учат на программе 42.03.01</h2>
+          <p class="section-sub">
+            Учебный маршрут охватывает ключевые компетенции специалиста по рекламе и связям с общественностью — от написания текстов до планирования кампаний.
+          </p>
         </div>
 
-        <form class="feedback-form" id="feedbackForm">
-          <div class="field">
-            <label for="userName">Ваше имя</label>
-            <input type="text" id="userName" placeholder="Например, Анна" required />
+        <div class="curriculum-layout">
+          <div class="modules-grid">
+            <div class="module-card">
+              <span class="module-num">Модуль 01</span>
+              <h3>Теория и практика PR</h3>
+              <p>Выстраивание отношений со СМИ, партнёрами и общественностью, репутационный менеджмент и антикризисные коммуникации.</p>
+            </div>
+            <div class="module-card">
+              <span class="module-num">Модуль 02</span>
+              <h3>Рекламные стратегии</h3>
+              <p>Разработка концепций кампаний, позиционирование продукта, выбор каналов размещения и оценка эффективности.</p>
+            </div>
+            <div class="module-card">
+              <span class="module-num">Модуль 03</span>
+              <h3>Копирайтинг и медиатексты</h3>
+              <p>Создание пресс-релизов, статей, сценариев, постов и презентационных материалов под разные форматы и площадки.</p>
+            </div>
+            <div class="module-card">
+              <span class="module-num">Модуль 04</span>
+              <h3>Аналитика и цифровые медиа</h3>
+              <p>Исследование аудитории, мониторинг инфополя, работа с социальными платформами и цифровыми инструментами.</p>
+            </div>
           </div>
 
-          <div class="field">
-            <label for="userEmail">Электронная почта</label>
-            <input type="email" id="userEmail" placeholder="name@example.ru" required />
+          <div class="study-side">
+            <img src="study.PNG" alt="Учебные материалы и направления подготовки по профилю Реклама и связи с общественностью" />
+            <h3>Актуальный учебный план</h3>
+            <p>
+              Подробную информацию о дисциплинах, формах обучения, вступительных испытаниях и условиях поступления смотрите на официальной странице программы на сайте МПГУ.
+            </p>
           </div>
-
-          <div class="field">
-            <label for="userQuestion">Ваш вопрос</label>
-            <textarea id="userQuestion" rows="4" placeholder="Напишите, что бы вы хотели узнать о направлении..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-primary">Отправить вопрос</button>
-          <div class="form-status" id="formStatus">
-            Спасибо! Ваше сообщение принято. Для оперативного ответа вы также можете обратиться в приёмную комиссию через сайт mpgu.su.
-          </div>
-        </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Подвал -->
+    <!-- Практика и мастерские -->
+    <section id="workshops" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Практика и мастерские</div>
+          <h2>Навыки, которые собираются в портфолио</h2>
+          <p class="section-sub">
+            Во время учёбы студенты пробуют себя в разных форматах коммуникационной работы и собирают реальные кейсы для старта карьеры.
+          </p>
+        </div>
+
+        <div class="workshops-grid">
+          <article class="workshop-card">
+            <img src="workshop-1.JPG" alt="Медиапроизводство и работа с контентом" />
+            <div class="workshop-body">
+              <h3>Медиа и контент-продакшн</h3>
+              <p>Подготовка визуальных, текстовых и мультимедийных материалов для социальных сетей, медиа и спецпроектов.</p>
+            </div>
+          </article>
+
+          <article class="workshop-card">
+            <img src="workshop-2.JPG" alt="PR-кампании и работа с общественностью" />
+            <div class="workshop-body">
+              <h3>PR-кампании и спецпроекты</h3>
+              <p>Разработка информационных поводов, событийных форматов и коммуникационных решений для продвижения инициатив.</p>
+            </div>
+          </article>
+
+          <article class="workshop-card">
+            <img src="workshop-3.JPG" alt="Брендинг, дизайн и визуальные коммуникации" />
+            <div class="workshop-body">
+              <h3>Брендинг и визуальные решения</h3>
+              <p>Работа с айдентикой, презентациями и визуальным оформлением коммуникационных продуктов вместе с дизайнерами и заказчиками.</p>
+            </div>
+          </article>
+
+          <article class="workshop-card">
+            <img src="workshop-4.JPG" alt="Исследования, аналитика и генерация идей" />
+            <div class="workshop-body">
+              <h3>Исследования и креативные сессии</h3>
+              <p>Анализ целевых групп, брейнштормы, упаковка инсайтов и проверка гипотез перед запуском кампаний.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карьера -->
+    <section id="career">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Кем можно работать</div>
+          <h2>Траектории после выпуска</h2>
+          <p class="section-sub">
+            Специалисты по рекламе и связям с общественностью востребованы в агентствах, медиа, бизнесе, культуре и общественном секторе.
+          </p>
+        </div>
+
+        <div class="career-grid">
+          <div class="career-card">
+            <h3>PR-специалист и пресс-секретарь</h3>
+            <p>Сопровождение спикеров и брендов, работа со СМИ, организация мероприятий и развитие репутации.</p>
+          </div>
+          <div class="career-card">
+            <h3>Специалист по рекламе и маркетингу</h3>
+            <p>Участие в запуске рекламных кампаний, координация подрядчиков, продвижение продуктов и сервисов.</p>
+          </div>
+          <div class="career-card">
+            <h3>Контент-менеджер и продюсер проектов</h3>
+            <p>Ведение редакций, блогов, Telegram-каналов и медиапроектов от идеи и плана публикаций до аналитики.</p>
+          </div>
+        </div>
+
+        <div class="career-banner">
+          Сочетание базовой гуманитарной подготовки, навыков работы с текстом и проектного мышления помогает быстро адаптироваться к меняющимся медиаформатам.
+        </div>
+      </div>
+    </section>
+
+    <!-- Поступление -->
+    <section id="admission" class="section-white">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Абитуриентам</div>
+          <h2>Шаги для поступления</h2>
+          <p class="section-sub">
+            Краткий маршрут для тех, кто планирует поступать на направление 42.03.01 «Реклама и связи с общественностью» в МПГУ.
+          </p>
+        </div>
+
+        <div class="admission-grid">
+          <div class="checklist">
+            <h3>Как подготовиться к поступлению</h3>
+            <div class="step-item">
+              <div class="step-dot">1</div>
+              <div>
+                <strong>Проверьте актуальные правила приёма</strong>
+                <span>Уточните перечень вступительных испытаний, проходные баллы и сроки подачи документов на официальном сайте МПГУ.</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">2</div>
+              <div>
+                <strong>Подготовьте документы и конкурсные баллы</strong>
+                <span>Следите за обновлениями в разделе приёмной кампании и проверьте особенности учёта индивидуальных достижений.</span>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-dot">3</div>
+              <div>
+                <strong>Подайте заявление в установленные сроки</strong>
+                <span>Выберите направление 42.03.01 «Реклама и связи с общественностью» и отслеживайте конкурсные списки.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="links-box">
+            <h3>Официальные ресурсы</h3>
+            <p>
+              Все актуальные сведения об образовательной программе, учебном плане и приёмной кампании публикуются на ресурсах университета:
+            </p>
+            <div class="links-stack">
+              <a href="https://mpgu.su/obrazovanie/programmy/42-03-01-reklama-i-svyazi-s-obshhestvennostyu/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                Страница программы 42.03.01 на сайте МПГУ
+              </a>
+              <a href="https://mpgu.su/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Официальный сайт МПГУ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer>
-    <div class="container footer-wrap">
-      <div>Учебный проект • Направление 42.03.01 «Реклама и связи с общественностью», МПГУ</div>
-      <div><a href="https://mpgu.su/" target="_blank" rel="noopener">Официальный сайт МПГУ</a></div>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">42.03.01 Реклама и связи с общественностью · МПГУ</div>
+        <div class="footer-note">Информационная страница об образовательной программе бакалавриата.</div>
+      </div>
+      <div class="footer-note">
+        Источник официальной информации: <a href="https://mpgu.su/" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">mpgu.su</a>
+      </div>
     </div>
   </footer>
-
-  <script>
-    // Мобильное меню
-    const burgerBtn = document.getElementById('burgerBtn');
-    const navMenu = document.getElementById('navMenu');
-
-    burgerBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
-    });
-
-    navMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navMenu.classList.remove('open'));
-    });
-
-    // Обработка формы обратной связи (для статического сайта на GitHub Pages)
-    const feedbackForm = document.getElementById('feedbackForm');
-    const formStatus = document.getElementById('formStatus');
-
-    feedbackForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      formStatus.style.display = 'block';
-      feedbackForm.reset();
-    });
-  </script>
 </body>
 </html>
